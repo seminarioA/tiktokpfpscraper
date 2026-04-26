@@ -1,0 +1,25 @@
+services:
+  - type: worker
+    name: tiktok-pfp-scraper-worker
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python worker.py
+    plan: starter          # change to "standard" or higher for production load
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: tiktok-pfp-db
+          property: connectionString
+      - key: SCRAPE_INTERVAL_MINUTES
+        value: "1"
+      - key: REQUEST_TIMEOUT
+        value: "20"
+      - key: SLEEP_BETWEEN_ACCOUNTS
+        value: "1.5"
+      - key: PYTHON_VERSION
+        value: "3.12.0"
+
+databases:
+  - name: tiktok-pfp-db
+    databaseName: tiktokpfp
+    plan: starter          # change to "standard" or higher for production load
